@@ -71,3 +71,25 @@ async def test_new_password(hass, entry, aioclient_mock):
     await hass.async_block_till_done()
     assert result["reason"] == "reauth_successful"
     assert entry.data["password"] == "new"
+
+
+async def test_change_sign_in(hass, entry, aioclient_mock):
+    mock_account(aioclient_mock)
+    mock_readings(aioclient_mock)
+    result = await entry.start_reconfigure_flow(hass)
+    assert result["step_id"] == "reconfigure"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"username": EMAIL, "password": "new"}
+    )
+    await hass.async_block_till_done()
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data == {"username": EMAIL, "password": "new"}
+
+
+async def test_change_to_another_account(hass, entry, aioclient_mock):
+    hass.config_entries.async_update_entry(entry, unique_id="8")
+    mock_account(aioclient_mock)
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], LOGIN)
+    assert result["reason"] == "unique_id_mismatch"
+    assert entry.data["password"] == "pw"

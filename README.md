@@ -12,11 +12,23 @@ This is a rewrite of [Crewski/Pumpspy-HA](https://github.com/Crewski/Pumpspy-HA)
 
 ## Install
 
-**HACS:** add `https://github.com/ryancurrah/ha-pumpspy` as a custom repository of type Integration, then install **PumpSpy**.
+Needs Home Assistant 2026.10 or newer.
 
-**By hand:** copy `custom_components/pumpspy` into the `custom_components` folder in your Home Assistant config.
+<!-- ha-marketplace:exclude-start -->
+**Home Assistant 2026.11 or newer:** open it in the built-in Marketplace and select **Install**.
 
-Restart Home Assistant, then go to **Settings → Devices & services → Add integration → PumpSpy** and sign in with your PumpSpy app account. Every monitor at every location is added.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ryancurrah&repository=ha-pumpspy&category=integration)
+
+**Home Assistant 2026.10:** add `https://github.com/ryancurrah/ha-pumpspy` to HACS as a custom repository of type Integration.
+
+**By hand:** copy `custom_components/pumpspy` into the `custom_components` folder in your Home Assistant config, then restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
+
+Then sign in with your PumpSpy app account. Every monitor at every location is added.
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pumpspy)
+
+To change the email address or password later, use **Reconfigure** in the integration's menu.
 
 ## What you get
 
@@ -32,6 +44,14 @@ Each monitor only gets the entities it supports.
 ## When PumpSpy is down
 
 PumpSpy often drops connections for a while in the evening. The integration tries both of PumpSpy's ports, then keeps the last readings for 90 minutes before showing the entities as unavailable. **Last read** shows how old the readings are.
+
+## Removing a monitor
+
+Remove it in the PumpSpy app first and reload the integration. You can then delete its device in Home Assistant. To hide one that is still on your account, disable its device instead.
+
+## Tested monitors
+
+Tested on real type 2 Pump Outlets. Battery backup systems and newer outlets follow what other owners found, so please [report](https://github.com/ryancurrah/ha-pumpspy/issues) how yours works.
 
 ## Moving from Pumpspy-HA
 
