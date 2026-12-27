@@ -1,0 +1,13 @@
+{
+  "domain": "pumpspy",
+  "name": "PumpSpy",
+  "codeowners": [
+    "@ryancurrah"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/ryancurrah/ha-pumpspy",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ryancurrah/ha-pumpspy/issues",
+  "version": "1.0.0"
+}

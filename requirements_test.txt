@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component==0.13.375
+# The version Home Assistant 2026.10 uses; the test package needs it to match.
+habluetooth==7.1.2
+ruff
