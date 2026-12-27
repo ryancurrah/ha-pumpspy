@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to PumpSpy",
+        "description": "Use the email address and password from the PumpSpy or Pitboss+ app. PumpSpy's servers do not support encryption, so your password is sent as plain text. Use a password you don't use anywhere else.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to PumpSpy again",
+        "description": "PumpSpy no longer accepts the saved password for {username}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PumpSpy did not answer. Its servers are often unavailable for a while in the evening, so try again later.",
+      "invalid_auth": "PumpSpy did not accept that email address and password.",
+      "no_devices": "There are no monitors on this PumpSpy account."
+    },
+    "abort": {
+      "already_configured": "This PumpSpy account is already set up.",
+      "reauth_successful": "Signed in again.",
+      "unique_id_mismatch": "That is a different PumpSpy account."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      },
+      "high_water_alert": {
+        "name": "High water"
+      },
+      "ac_power_loss": {
+        "name": "Power loss"
+      },
+      "excessive_current": {
+        "name": "Excessive current"
+      },
+      "excessive_run_time": {
+        "name": "Excessive run time"
+      },
+      "primary_pump_failure": {
+        "name": "Main pump failure"
+      },
+      "battery_charge_level": {
+        "name": "Battery problem"
+      },
+      "backup_excessive_current": {
+        "name": "Backup excessive current"
+      },
+      "backup_excessive_run_time": {
+        "name": "Backup excessive run time"
+      },
+      "backup_pump_failure": {
+        "name": "Backup pump failure"
+      }
+    },
+    "sensor": {
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "last_contact": {
+        "name": "Last contact"
+      },
+      "last_read": {
+        "name": "Last read"
+      },
+      "main_last_cycle": {
+        "name": "Main pump last cycle"
+      },
+      "main_last_cycle_duration": {
+        "name": "Main pump last cycle duration"
+      },
+      "main_cycles_day": {
+        "name": "Main pump cycles today"
+      },
+      "main_water_day": {
+        "name": "Main pump water today"
+      },
+      "main_cycles_week": {
+        "name": "Main pump cycles this week"
+      },
+      "main_water_week": {
+        "name": "Main pump water this week"
+      },
+      "main_cycles_month": {
+        "name": "Main pump cycles this month"
+      },
+      "main_water_month": {
+        "name": "Main pump water this month"
+      },
+      "backup_last_cycle": {
+        "name": "Backup pump last cycle"
+      },
+      "backup_last_cycle_duration": {
+        "name": "Backup pump last cycle duration"
+      },
+      "backup_cycles_day": {
+        "name": "Backup pump cycles today"
+      },
+      "backup_water_day": {
+        "name": "Backup pump water today"
+      },
+      "backup_cycles_week": {
+        "name": "Backup pump cycles this week"
+      },
+      "backup_water_week": {
+        "name": "Backup pump water this week"
+      },
+      "backup_cycles_month": {
+        "name": "Backup pump cycles this month"
+      },
+      "backup_water_month": {
+        "name": "Backup pump water this month"
+      }
+    }
+  }
+}
