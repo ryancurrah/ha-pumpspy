@@ -41,7 +41,11 @@ OUTLET_CYCLE_PATHS = ("pump_outlet_cycles", "rht_outlet_cycles")
 
 
 class PumpSpyError(Exception):
-    """PumpSpy could not be reached or returned something unusable."""
+    """PumpSpy returned something unusable."""
+
+
+class PumpSpyConnectionError(PumpSpyError):
+    """PumpSpy did not answer on either port."""
 
 
 class PumpSpyAuthError(PumpSpyError):
@@ -152,7 +156,7 @@ class PumpSpyClient:
         # Only the error type: aiohttp messages can include the URL, and one of
         # the URLs contains the account's email address.
         reason = str(error) if type(error) is PumpSpyError else type(error).__name__
-        raise PumpSpyError(f"PumpSpy did not answer ({reason})")
+        raise PumpSpyConnectionError(f"PumpSpy did not answer ({reason})")
 
     @staticmethod
     def _check(status: int, body: Any) -> Any:
@@ -201,7 +205,13 @@ class PumpSpyClient:
             token = self._token
             try:
                 body = await self._request(
-                    "GET", path, headers={"Authorization": f"Bearer {token}"}
+                    "GET",
+                    path,
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        # PumpSpy answers HTTP 415 without this, even on a GET.
+                        "Content-Type": "application/json",
+                    },
                 )
             except _TokenRejected:
                 if last_try:

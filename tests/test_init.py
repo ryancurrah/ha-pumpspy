@@ -84,6 +84,16 @@ async def test_readings(hass, entry, aioclient_mock, freezer):
     assert await hass.config_entries.async_unload(entry.entry_id)
 
 
+async def test_reads_send_a_content_type(hass, entry, aioclient_mock):
+    """PumpSpy rejects reads without one, which the mock does not."""
+    mock_account(aioclient_mock)
+    mock_readings(aioclient_mock)
+    await setup(hass, entry)
+    reads = [c for c in aioclient_mock.mock_calls if c[0].upper() == "GET"]
+    assert reads
+    assert all(c[3]["Content-Type"] == "application/json" for c in reads)
+
+
 async def test_other_port(hass, entry, aioclient_mock):
     # The mock ignores ports when matching, so fail the first port by hand.
     async def login(method, url, data):

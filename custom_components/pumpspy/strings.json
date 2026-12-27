@@ -20,7 +20,8 @@
     "error": {
       "cannot_connect": "PumpSpy did not answer. Its servers are often unavailable for a while in the evening, so try again later.",
       "invalid_auth": "PumpSpy did not accept that email address and password.",
-      "no_devices": "There are no monitors on this PumpSpy account."
+      "no_devices": "There are no monitors on this PumpSpy account.",
+      "unknown": "PumpSpy sent back something unexpected. The Home Assistant log has the details."
     },
     "abort": {
       "already_configured": "This PumpSpy account is already set up.",

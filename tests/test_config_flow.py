@@ -37,6 +37,14 @@ async def test_sign_in(hass, aioclient_mock):
     assert result["result"].unique_id == "7"
 
 
+async def test_unexpected_answer(hass, aioclient_mock):
+    aioclient_mock.post(f"{A}/oauth/token", json={"access_token": "t"})
+    aioclient_mock.get(f"{A}/users/email/{EMAIL}", status=415, json={})
+    result = await start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], LOGIN)
+    assert result["errors"] == {"base": "unknown"}
+
+
 async def test_no_devices(hass, aioclient_mock):
     aioclient_mock.post(f"{A}/oauth/token", json={"access_token": "t"})
     aioclient_mock.get(f"{A}/users/email/{EMAIL}", json=[{"uid": 7}])

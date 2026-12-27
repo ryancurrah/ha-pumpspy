@@ -15,7 +15,12 @@ from homeassistant.helpers.selector import (
 )
 import voluptuous as vol
 
-from .api import PumpSpyAuthError, PumpSpyClient, PumpSpyError
+from .api import (
+    PumpSpyAuthError,
+    PumpSpyClient,
+    PumpSpyConnectionError,
+    PumpSpyError,
+)
 from .const import DOMAIN, LOGGER
 
 PASSWORD = TextSelector(
@@ -46,9 +51,12 @@ class PumpSpyConfigFlow(ConfigFlow, domain=DOMAIN):
             devices = await client.async_get_devices()
         except PumpSpyAuthError:
             return None, {"base": "invalid_auth"}
-        except PumpSpyError as err:
-            LOGGER.debug("Sign-in failed: %s", err)
+        except PumpSpyConnectionError as err:
+            LOGGER.warning("Sign-in failed: %s", err)
             return None, {"base": "cannot_connect"}
+        except PumpSpyError as err:
+            LOGGER.warning("Sign-in failed: %s", err)
+            return None, {"base": "unknown"}
         if not devices:
             return None, {"base": "no_devices"}
         return client.account_id, {}
