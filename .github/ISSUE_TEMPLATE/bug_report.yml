@@ -1,0 +1,40 @@
+name: Problem report
+description: Something is wrong or missing
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If PumpSpy's own app isn't working either, its servers are probably down. Please wait and try again first.
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor
+      description: The model shown on the device page in Home Assistant, and whether it has a battery backup pump
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Home Assistant and PumpSpy integration versions
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Settings > Devices & services > PumpSpy > ⋮ > Download diagnostics, then drag the file here.
+        Your account and device ids are removed. Pump readings and times are included.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log messages
+      description: Lines that mention pumpspy. Remove anything private.
+      render: text

@@ -9,12 +9,14 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
+from pytest_homeassistant.common import async_fire_time_changed
+from pytest_homeassistant.test_util.aiohttp import (
     AiohttpClientMockResponse,
 )
 
+from custom_components.pumpspy import async_remove_config_entry_device
 from custom_components.pumpspy.api import period_start, total_since
+from custom_components.pumpspy.const import DOMAIN
 from custom_components.pumpspy.diagnostics import async_get_config_entry_diagnostics
 
 from .conftest import DAYS, EMAIL, A, B, mock_account, mock_readings
@@ -195,3 +197,20 @@ async def test_login_problems(
     assert entry.state is state
     assert len(hass.config_entries.flow.async_progress()) == reauth
     assert "pw" not in caplog.text.replace("pwd", "")
+
+
+async def test_only_old_monitors_can_be_deleted(hass, entry, aioclient_mock):
+    mock_account(aioclient_mock)
+    mock_readings(aioclient_mock)
+    registry = dr.async_get(hass)
+    old = registry.async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, "99")}
+    )
+    await setup(hass, entry)
+    current = next(
+        d
+        for d in dr.async_entries_for_config_entry(registry, entry.entry_id)
+        if (DOMAIN, "11") in d.identifiers
+    )
+    assert await async_remove_config_entry_device(hass, entry, old)
+    assert not await async_remove_config_entry_device(hass, entry, current)

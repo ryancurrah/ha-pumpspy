@@ -1,7 +1,7 @@
 """Test fixtures. All ids and readings are made up."""
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.pumpspy.const import DOMAIN
 

@@ -1,10 +1,16 @@
 {
   "domain": "pumpspy",
   "name": "PumpSpy",
+  "categories": [
+    "water.meters_leak_detection"
+  ],
   "codeowners": [
     "@ryancurrah"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/ryancurrah/ha-pumpspy",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
